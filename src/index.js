@@ -2,12 +2,14 @@ import express from "express";
 import cors from "cors";
 import { prisma } from "./db.js";
 import ingestRouter from "./routes/ingest.js";
+import queryRouter from "./routes/query.js";
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 
 app.use(ingestRouter);
+app.use(queryRouter);
 
 app.get("/health", async (req, res) => {
   try {
