@@ -14,7 +14,7 @@ Rules:
 
 export async function generateAnswer(question, context) {
   const response = await groq.chat.completions.create({
-    model: "openai/gpt-oss-20b",
+    model: "openai/gpt-oss-120b",
     reasoning_effort: "low",
     messages: [
       { role: "system", content: ANSWER_PROMPT },

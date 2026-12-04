@@ -49,6 +49,35 @@ function scoreRelation(rel, matchedEntityIds) {
   return score;
 }
 
+// IDF-weighted lexical relevance: score a fact by the rare words its source
+// sentence shares with the question. Common words (e.g. "alpha") count ~0.
+const STOP = new Set(["the","and","for","did","does","what","why","how","which","who","was","were","are","has","have","use","uses","used","using","with","its","now","that","this","from","into","been","team","when","where","about","also","than","then"]);
+const stem = (w) => w.replace(/(ing|ed|es|s|e)$/, "");
+function stems(text) {
+  return (text.toLowerCase().match(/[a-z]+/g) || [])
+    .filter((w) => w.length > 2 && !STOP.has(w))
+    .map(stem);
+}
+async function loadIdf() {
+  const rows = await prisma.relation.findMany({
+    distinct: ["sourceText"],
+    select: { sourceText: true },
+  });
+  const df = new Map();
+  for (const r of rows) {
+    for (const w of new Set(stems(r.sourceText || ""))) df.set(w, (df.get(w) || 0) + 1);
+  }
+  return { df, N: rows.length };
+}
+function lexicalBoost(rel, qStems, idf) {
+  const t = new Set(stems(rel.sourceText || ""));
+  let sc = 0;
+  for (const w of qStems) {
+    if (t.has(w)) sc += Math.log((idf.N + 1) / ((idf.df.get(w) || 0) + 1));
+  }
+  return sc * 8;
+}
+
 export async function retrieveSubgraph(question, maxTokens = 300) {
   const entities = await findMentionedEntities(question);
   if (entities.length === 0) {
@@ -63,20 +92,24 @@ export async function retrieveSubgraph(question, maxTokens = 300) {
     for (const rel of relations) allRelations.set(rel.id, rel);
   }
 
+  const qStems = new Set(stems(question));
+  const idf = await loadIdf();
   const scored = [...allRelations.values()].map((rel) => ({
     rel,
-    score: scoreRelation(rel, matchedEntityIds),
+    score: scoreRelation(rel, matchedEntityIds) + lexicalBoost(rel, qStems, idf),
   }));
 
-  const anchor = scored.find(
-    (s) => matchedEntityIds.has(s.rel.sourceId) && matchedEntityIds.has(s.rel.targetId)
+    // every edge directly connecting two question entities is an anchor;
+  // facts extracted from the same source sentence as any anchor get boosted
+  const directEdges = scored.filter(
+    (s) =>
+      matchedEntityIds.has(s.rel.sourceId) &&
+      matchedEntityIds.has(s.rel.targetId)
   );
-
-  if (anchor) {
-    for (const s of scored) {
-      if (s.rel.id !== anchor.rel.id && s.rel.sourceText === anchor.rel.sourceText) {
-        s.score += 20;
-      }
+  const anchorTexts = new Set(directEdges.map((s) => s.rel.sourceText));
+  for (const s of scored) {
+    if (!directEdges.includes(s) && anchorTexts.has(s.rel.sourceText)) {
+      s.score += 20;
     }
   }
 
