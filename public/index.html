@@ -34,6 +34,10 @@ svg{background:var(--bg);border-radius:8px;user-select:none}
 #fl{list-style:none;padding:0;margin:8px 0 0;font:13px Consolas,monospace}
 #fl li{padding:4px 8px;border-radius:6px;cursor:pointer}#fl li:hover{background:var(--bg)}
 #fl li.old{color:var(--bad)}#fl li.sel{outline:2px solid var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-height:80px;white-space:pre-wrap}.box.mem{border-color:var(--acc)}.box.load{color:var(--mut);animation:p 1.2s infinite}
+.box h3{margin:0 0 6px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.box.mem h3{color:var(--acc)}
+label.rm{font-size:14px;color:var(--mut);margin-left:10px}
 </style></head><body>
 <header><h1>AI Memory OS</h1><div class="pill"><span id="dot" class="dot"></span><span id="hs">Checking...</span></div></header>
 <div class="grid"><div>
@@ -46,7 +50,13 @@ svg{background:var(--bg);border-radius:8px;user-select:none}
   <button id="ing">Store fact</button> <span id="iout" class="pill"></span>
   <p class="pill">Ctrl or Cmd + Enter also stores.</p></div>
 </div><div>
- <div class="card" id="res" hidden><h2>Answer</h2><p id="ans"></p>
+ <div class="card"><h2>Chat: LLM with and without memory</h2>
+<input id="cm" placeholder="Talk to the assistant. Try: What CI tool does Orion use now?">
+<button id="cs">Send</button><label class="rm"><input type="checkbox" id="rem" style="width:auto"> Remember what I say</label> <span id="cnote" class="pill"></span>
+<div class="two" id="cres" hidden>
+<div class="box"><h3>Plain LLM (no memory)</h3><div id="c1"></div></div>
+<div class="box mem"><h3>LLM + graph memory</h3><div id="c2"></div></div></div></div>
+<div class="card" id="res" hidden><h2>Answer</h2><p id="ans"></p>
   <div class="bar"><span>Graph memory</span><div class="track"><i id="b1"></i></div><b id="t1"></b></div>
   <div class="bar"><span>Full history (est.)</span><div class="track"><i id="b2"></i></div><b id="t2"></b></div>
   <p class="pill" id="save"></p>
@@ -141,5 +151,31 @@ async function ingest(){
 }
 $("ask").onclick=()=>ask();$("q").onkeydown=e=>{if(e.key==="Enter")ask()};
 $("ing").onclick=ingest;$("text").onkeydown=e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))ingest()};
+let hp=[],hm=[];
+async function chat(){
+ const m=$("cm").value.trim();if(!m)return;const b=$("cs");b.disabled=true;$("cnote").textContent="";
+ $("cres").hidden=false;
+ ["c1","c2"].forEach(i=>{$(i).parentElement.classList.add("load");$(i).textContent="Thinking..."});
+ try{
+  const d=await post("/chat",{message:m,history_plain:hp,history_memory:hm});
+  ["c1","c2"].forEach(i=>$(i).parentElement.classList.remove("load"));
+  $("c1").textContent=d.without_memory;$("c2").textContent=d.with_memory;
+  hp=[...hp,{role:"user",content:m},{role:"assistant",content:d.without_memory}].slice(-6);
+  hm=[...hm,{role:"user",content:m},{role:"assistant",content:d.with_memory}].slice(-6);
+  const facts=d.facts||[];$("fl").replaceChildren();
+  facts.forEach((f,i)=>{const li=document.createElement("li");li.textContent=f;li.dataset.i=i;if(f.includes("[superseded"))li.className="old";li.onclick=()=>{sel={e:edges.find(x=>x.i===i)};draw()};$("fl").appendChild(li)});
+  (d.notes_used||[]).forEach(n=>{const li=document.createElement("li");li.textContent="note: "+n;$("fl").appendChild(li)});
+  $("meta").textContent=facts.length?facts.length+" facts given to the LLM":"";
+  empty="No memory used for this message";build(facts,d.entities_found||[]);
+  if($("rem").checked&&!m.endsWith("?")){
+   $("cnote").textContent="Storing...";
+   post("/ingest",{text:m}).then(x=>{$("cnote").textContent="Stored: "+x.triples_extracted+" triples"+(x.stored_as==="note"?" (kept as a note)":"")}).catch(()=>{$("cnote").textContent="Could not store"});
+  }
+  $("cm").value="";
+ }catch(e){["c1","c2"].forEach(i=>$(i).parentElement.classList.remove("load"));$("c2").textContent=e.message}
+ b.disabled=false;
+}
+$("cs").onclick=chat;$("cm").onkeydown=e=>{if(e.key==="Enter")chat()};
+
 draw();
 </script></body></html>

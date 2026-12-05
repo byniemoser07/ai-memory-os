@@ -3,6 +3,7 @@ import cors from "cors";
 import { prisma } from "./db.js";
 import ingestRouter from "./routes/ingest.js";
 import queryRouter from "./routes/query.js";
+import chatRouter from "./routes/chat.js";
 
 const app = express();
 app.use(express.json());
@@ -11,6 +12,7 @@ app.use(express.static("public"));
 
 app.use(ingestRouter);
 app.use(queryRouter);
+app.use(chatRouter);
 
 app.get("/health", async (req, res) => {
   try {
