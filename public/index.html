@@ -128,14 +128,14 @@ async function ask(q){
   facts.forEach((f,i)=>{const li=document.createElement("li");li.textContent=f;li.dataset.i=i;if(f.includes("[superseded"))li.className="old";
    li.onclick=()=>{sel={e:edges.find(x=>x.i===i)};draw()};$("fl").appendChild(li)});
   $("meta").textContent=d.facts_used!=null?`${d.facts_used} of ${d.facts_available} facts used`:"";
-  empty="No facts retrieved";build(facts,d.entities_found||[]);
+  (d.notes_used||[]).forEach(n=>{const li=document.createElement("li");li.textContent="note: "+n;$("fl").appendChild(li)});empty="No graph facts for this question";build(facts,d.entities_found||[]);
   recent=[q,...recent.filter(x=>x!==q)].slice(0,5);drawRecent();
  }catch(e){$("ans").className="err";$("ans").textContent=e.message}
  b.disabled=false;
 }
 async function ingest(){
  const t=$("text").value.trim();if(!t)return;const b=$("ing"),o=$("iout");b.disabled=true;o.className="pill";o.textContent="Extracting...";
- try{const d=await post("/ingest",{text:t});o.textContent=`${d.triples_extracted} triples extracted, ${d.relations_saved} relations saved`;$("text").value=""}
+ try{const d=await post("/ingest",{text:t});o.textContent=`${d.triples_extracted} triples extracted, ${d.relations_saved} relations saved`+(d.stored_as==="note"?" (kept as a plain note)":"")+(d.warning?" - "+d.warning:"");$("text").value=""}
  catch(e){o.className="pill err";o.textContent=e.message}
  b.disabled=false;
 }
