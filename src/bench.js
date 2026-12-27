@@ -106,7 +106,7 @@ async function main() {
     await prisma.relation.deleteMany();
     await prisma.entity.deleteMany();
     for (const [i, t] of turns.entries()) {
-      const { triples } = await extractTriples(t);
+      const { triples } = await retry(() => extractTriples(t));
       await persistTriples(triples, t);
       await sleep(300);
       if ((i + 1) % 25 === 0) console.log(`Seeded ${i + 1}/${turns.length} turns`);

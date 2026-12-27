@@ -1,0 +1,366 @@
+{
+  "summary": [
+    {
+      "split": "dev",
+      "questions": 10,
+      "retrievalHit": "9/10",
+      "graphAcc": "80%",
+      "baselineAcc": "100%",
+      "graphTok": 370,
+      "baselineTok": 1431
+    },
+    {
+      "split": "test",
+      "questions": 10,
+      "retrievalHit": "8/10",
+      "graphAcc": "80%",
+      "baselineAcc": "90%",
+      "graphTok": 355,
+      "baselineTok": 1598
+    }
+  ],
+  "results": [
+    {
+      "split": "dev",
+      "q": "Why did Alpha migrate to PostgreSQL?",
+      "expect": [
+        "relational",
+        "mongodb"
+      ],
+      "retrieved": true,
+      "gOk": 0,
+      "bOk": 2,
+      "gTok": 385,
+      "bTok": 1303,
+      "context": "Alpha --migrated_to--> PostgreSQL [current]\nAlpha --used_for--> relational queries [current]\nAlpha --migrated_from--> MongoDB [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --migrated_to--> Auth0 [current]\nAlpha --migrated_from--> JWT handling [current]\nSigma --uses--> PostgreSQL [current]\nKappa --uses--> PostgreSQL [current]\nTheta --uses--> PostgreSQL [current]",
+      "gAnswers": [
+        "The provided information states that Alpha migrated from MongoDB to PostgreSQL, but it does not include any fact explaining the reason for this migration. Therefore, the reason why Alpha migrated to PostgreSQL is not specified in the given facts.",
+        "Alpha migrated to PostgreSQL because it needed a system that could handle relational queries. The migration to PostgreSQL provides the relational query capability that Alpha requires."
+      ]
+    },
+    {
+      "split": "dev",
+      "q": "What cloud platform is Alpha deployed on?",
+      "expect": [
+        "aws"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 371,
+      "bTok": 1303,
+      "context": "Alpha --deployed_on--> AWS [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> Kubernetes [current]\nAlpha --uses--> Docker [current]\nAlpha --uses--> Grafana [current]\nAlpha --uses--> Prometheus [current]",
+      "gAnswers": [
+        "Alpha is deployed on the AWS cloud platform.",
+        "Alpha is deployed on AWS."
+      ]
+    },
+    {
+      "split": "dev",
+      "q": "What did Alpha use before PostgreSQL?",
+      "expect": [
+        "mongodb"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 387,
+      "bTok": 1303,
+      "context": "Alpha --migrated_to--> PostgreSQL [current]\nAlpha --used_for--> relational queries [current]\nAlpha --migrated_from--> MongoDB [current]\nSigma --uses--> PostgreSQL [current]\nKappa --uses--> PostgreSQL [current]\nTheta --uses--> PostgreSQL [current]\nBeta --uses--> PostgreSQL [current]\nGamma --uses--> PostgreSQL [current]\nPostgreSQL --used_for--> reporting data [current]\nDelta --uses--> PostgreSQL [current]\nOmega --uses--> PostgreSQL [current]\nZeta --uses--> PostgreSQL [current]",
+      "gAnswers": [
+        "Alpha migrated from MongoDB, so it used MongoDB before switching to PostgreSQL.",
+        "Alpha used MongoDB before it migrated to PostgreSQL."
+      ]
+    },
+    {
+      "split": "dev",
+      "q": "What caching does Alpha use?",
+      "expect": [
+        "redis"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 376,
+      "bTok": 1301,
+      "context": "Redis --used_for--> caching [current]\nAlpha --uses--> Redis [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> Kubernetes [current]\nAlpha --uses--> Docker [current]\nAlpha --uses--> Grafana [current]\nAlpha --uses--> Prometheus [current]",
+      "gAnswers": [
+        "Alpha uses Redis for caching.",
+        "Alpha uses Redis for caching. Redis is listed as being used for caching, and Alpha is recorded as using Redis. Therefore, Alpha’s caching solution is Redis."
+      ]
+    },
+    {
+      "split": "dev",
+      "q": "What does Alpha use for monitoring?",
+      "expect": [
+        "prometheus",
+        "grafana"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 372,
+      "bTok": 1302,
+      "context": "Grafana --used_for--> monitoring [current]\nPrometheus --used_for--> monitoring [current]\nAlpha --uses--> Grafana [current]\nAlpha --uses--> Prometheus [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> Kubernetes [current]",
+      "gAnswers": [
+        "Alpha uses both Grafana and Prometheus for monitoring.",
+        "Alpha uses both Grafana and Prometheus for monitoring."
+      ]
+    },
+    {
+      "split": "dev",
+      "q": "How does Alpha handle authentication now?",
+      "expect": [
+        "auth0"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 375,
+      "bTok": 1302,
+      "context": "Alpha --migrated_to--> Auth0 [current]\nAlpha --migrated_from--> JWT handling [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> Kubernetes [current]\nAlpha --uses--> Docker [current]\nAlpha --uses--> Grafana [current]",
+      "gAnswers": [
+        "Alpha now handles authentication through Auth0, having migrated from its previous JWT‑handling approach.",
+        "Alpha now handles authentication through Auth0, having migrated from its previous JWT‑handling approach."
+      ]
+    },
+    {
+      "split": "dev",
+      "q": "What CI tool does Alpha use now?",
+      "expect": [
+        "jenkins"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 372,
+      "bTok": 1303,
+      "context": "Alpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> Kubernetes [current]\nAlpha --uses--> Docker [current]\nAlpha --uses--> Grafana [current]\nAlpha --uses--> Prometheus [current]\nAlpha --introduced--> GraphQL API layer [current]",
+      "gAnswers": [
+        "Alpha currently uses Jenkins as its CI tool.",
+        "Alpha now uses Jenkins as its CI tool."
+      ]
+    },
+    {
+      "split": "dev",
+      "q": "What CI tool did Alpha use before Jenkins?",
+      "expect": [
+        "github actions"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 373,
+      "bTok": 1304,
+      "context": "Alpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Kubernetes [current]\nAlpha --uses--> Docker [current]\nAlpha --uses--> Grafana [current]\nAlpha --uses--> Prometheus [current]\nAlpha --introduced--> GraphQL API layer [current]",
+      "gAnswers": [
+        "Alpha previously used **GitHub Actions** as its CI tool before migrating to Jenkins.",
+        "Alpha previously used GitHub Actions as its CI tool before migrating to Jenkins."
+      ]
+    },
+    {
+      "split": "dev",
+      "q": "Why did Alpha move its CI pipeline to Jenkins?",
+      "expect": [
+        "control"
+      ],
+      "retrieved": false,
+      "gOk": 0,
+      "bOk": 2,
+      "gTok": 382,
+      "bTok": 1945,
+      "context": "Alpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> GitHub Actions [superseded 2026-12-04]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Kubernetes [current]\nAlpha --uses--> Docker [current]\nAlpha --uses--> Grafana [current]\nAlpha --uses--> Prometheus [current]",
+      "gAnswers": [
+        "Alpha migrated its CI pipeline from GitHub Actions to Jenkins, so it now uses Jenkins for its continuous‑integration workflow. The provided facts do not give any additional reason for this move.",
+        "The provided information only states that Alpha migrated its CI pipeline from GitHub Actions to Jenkins, but it does not give any reason for that move. Consequently, the reason why Alpha moved its CI pipeline to Jenkins is not specified in the facts."
+      ]
+    },
+    {
+      "split": "dev",
+      "q": "Which database does Zeta use?",
+      "expect": [
+        "postgresql"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 308,
+      "bTok": 1942,
+      "context": "Zeta --uses--> CircleCI [current]\nZeta --uses--> Redis [current]\nZeta --deployed_on--> Google Cloud Platform [current]\nZeta --uses--> PostgreSQL [current]",
+      "gAnswers": [
+        "Zeta uses both Redis and PostgreSQL as its databases.",
+        "Zeta uses two databases: Redis and PostgreSQL."
+      ]
+    },
+    {
+      "split": "test",
+      "q": "What container orchestration does Alpha use?",
+      "expect": [
+        "kubernetes"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 372,
+      "bTok": 1943,
+      "context": "Alpha --uses--> Kubernetes [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> Docker [current]\nAlpha --uses--> Grafana [current]\nAlpha --uses--> Prometheus [current]\nAlpha --introduced--> GraphQL API layer [current]",
+      "gAnswers": [
+        "Alpha uses Kubernetes as its container orchestration platform.",
+        "Alpha uses Kubernetes for container orchestration."
+      ]
+    },
+    {
+      "split": "test",
+      "q": "What did Alpha's authentication use before Auth0?",
+      "expect": [
+        "jwt"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 378,
+      "bTok": 1305,
+      "context": "Alpha --migrated_to--> Auth0 [current]\nAlpha --migrated_from--> JWT handling [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> Kubernetes [current]\nAlpha --uses--> Docker [current]\nAlpha --uses--> Grafana [current]",
+      "gAnswers": [
+        "Alpha’s authentication previously used JWT handling before it migrated to Auth0.",
+        "Alpha’s authentication previously used JWT handling before it migrated to Auth0."
+      ]
+    },
+    {
+      "split": "test",
+      "q": "How did Alpha implement rate limiting?",
+      "expect": [
+        "token bucket"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 0,
+      "gTok": 370,
+      "bTok": 1942,
+      "context": "Alpha --uses--> token bucket algorithm [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> Kubernetes [current]\nAlpha --uses--> Docker [current]\nAlpha --uses--> Grafana [current]\nAlpha --uses--> Prometheus [current]",
+      "gAnswers": [
+        "Alpha implemented rate limiting using the token bucket algorithm.",
+        "Alpha implements rate limiting with a token bucket algorithm."
+      ]
+    },
+    {
+      "split": "test",
+      "q": "What testing framework does Alpha use?",
+      "expect": [
+        "jest"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 379,
+      "bTok": 2070,
+      "context": "Alpha --uses--> Jest [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> Kubernetes [current]\nAlpha --uses--> Docker [current]\nAlpha --uses--> Grafana [current]\nAlpha --uses--> Prometheus [current]\nAlpha --introduced--> GraphQL API layer [current]",
+      "gAnswers": [
+        "Alpha uses the Jest testing framework.",
+        "Alpha uses the Jest testing framework."
+      ]
+    },
+    {
+      "split": "test",
+      "q": "What cloud platform is Zeta deployed on?",
+      "expect": [
+        "google cloud"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 310,
+      "bTok": 1816,
+      "context": "Zeta --deployed_on--> Google Cloud Platform [current]\nZeta --uses--> CircleCI [current]\nZeta --uses--> Redis [current]\nZeta --uses--> PostgreSQL [current]",
+      "gAnswers": [
+        "Zeta is deployed on the Google Cloud Platform.",
+        "Zeta is deployed on Google Cloud Platform."
+      ]
+    },
+    {
+      "split": "test",
+      "q": "Why was Zeta deprecated?",
+      "expect": [
+        "adoption"
+      ],
+      "retrieved": false,
+      "gOk": 0,
+      "bOk": 2,
+      "gTok": 307,
+      "bTok": 1685,
+      "context": "Zeta --uses--> CircleCI [current]\nZeta --uses--> Redis [current]\nZeta --deployed_on--> Google Cloud Platform [current]\nZeta --uses--> PostgreSQL [current]",
+      "gAnswers": [
+        "The provided information does not include any facts about Zappa being deprecated, so the reason for its deprecation cannot be determined from the given data.",
+        "The provided information does not include any fact about Zeta being deprecated or the reasons for such deprecation."
+      ]
+    },
+    {
+      "split": "test",
+      "q": "What API layer did Alpha add on top of its REST endpoints?",
+      "expect": [
+        "graphql"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 376,
+      "bTok": 1308,
+      "context": "Alpha --introduced--> GraphQL API layer [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> Grafana [current]\nAlpha --uses--> Prometheus [current]\nAlpha --uses--> token bucket algorithm [current]\nAlpha --uses--> Redis [current]\nAlpha --uses--> ELK stack [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]",
+      "gAnswers": [
+        "Alpha added a GraphQL API layer on top of its REST endpoints.",
+        "Alpha added a GraphQL API layer on top of its REST endpoints."
+      ]
+    },
+    {
+      "split": "test",
+      "q": "What logging stack does Alpha use?",
+      "expect": [
+        "elk"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 370,
+      "bTok": 1302,
+      "context": "Alpha --uses--> ELK stack [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> Kubernetes [current]\nAlpha --uses--> Docker [current]\nAlpha --uses--> Grafana [current]\nAlpha --uses--> Prometheus [current]",
+      "gAnswers": [
+        "Alpha uses the ELK stack for logging.",
+        "Alpha uses the ELK stack for logging."
+      ]
+    },
+    {
+      "split": "test",
+      "q": "Why did the team introduce microservices for Alpha?",
+      "expect": [
+        "scalab"
+      ],
+      "retrieved": false,
+      "gOk": 0,
+      "bOk": 2,
+      "gTok": 375,
+      "bTok": 1305,
+      "context": "Alpha --introduced--> microservices architecture [current]\nAlpha --uses--> Docker [current]\nAlpha --introduced--> GraphQL API layer [current]\nAlpha --uses--> RabbitMQ [current]\nAlpha --uses--> Vue [current]\nAlpha --uses--> trunk-based development workflow [current]\nAlpha --uses--> Jenkins [current]\nAlpha --migrated_to--> Jenkins [current]\nAlpha --migrated_from--> GitHub Actions [current]\nAlpha --uses--> Kubernetes [current]\nAlpha --uses--> Grafana [current]",
+      "gAnswers": [
+        "The provided facts describe what technologies and processes Alpha uses (including microservices architecture) but do not include any information explaining the reason the team introduced microservices. Therefore, the answer cannot be determined from the given information.",
+        "The provided information does not include any reason or justification for why the team introduced a microservices architecture for Alpha."
+      ]
+    },
+    {
+      "split": "test",
+      "q": "What CI tool does Zeta use?",
+      "expect": [
+        "circleci"
+      ],
+      "retrieved": true,
+      "gOk": 2,
+      "bOk": 2,
+      "gTok": 309,
+      "bTok": 1303,
+      "context": "Zeta --uses--> CircleCI [current]\nZeta --uses--> Redis [current]\nZeta --deployed_on--> Google Cloud Platform [current]\nZeta --uses--> PostgreSQL [current]",
+      "gAnswers": [
+        "Zeta uses CircleCI as its CI tool.",
+        "Zeta uses CircleCI as its continuous‑integration (CI) tool."
+      ]
+    }
+  ]
+}
