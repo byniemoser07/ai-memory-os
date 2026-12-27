@@ -24,6 +24,9 @@ Correct: [{"subject":"Alpha","subject_type":"Project","relation":"migrated_from"
 Text: "Redis was added for caching"
 Correct: [{"subject":"Alpha","subject_type":"Project","relation":"uses","object":"Redis","object_type":"Technology","confidence":1.0}, {"subject":"Redis","subject_type":"Technology","relation":"used_for","object":"caching","object_type":"Concept","confidence":1.0}]
 
+Text: "Orion switched from Travis to CircleCI to get faster builds"
+Correct: [{"subject":"Orion","subject_type":"Project","relation":"migrated_from","object":"Travis","object_type":"Technology","confidence":1.0}, {"subject":"Orion","subject_type":"Project","relation":"migrated_to","object":"CircleCI","object_type":"Technology","confidence":1.0}, {"subject":"CircleCI","subject_type":"Technology","relation":"used_for","object":"faster builds","object_type":"Concept","confidence":1.0}]
+
 Respond with ONLY a JSON object: {"triples": [...]}. No other text.`;
 
 export async function extractTriples(text) {
