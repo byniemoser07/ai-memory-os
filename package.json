@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon --exec tsx src/index.js"
+    "dev": "nodemon --exec tsx src/index.js",
+    "start": "tsx src/index.js",
+    "build": "prisma generate && prisma migrate deploy"
   },
   "keywords": [],
   "author": "",
@@ -19,10 +21,10 @@
     "express": "^5.2.1",
     "groq-sdk": "^1.6.0",
     "pg": "^8.23.0",
-    "prisma": "^7.10.0"
+    "prisma": "^7.10.0",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14",
-    "tsx": "^4.23.15"
+    "nodemon": "^3.1.14"
   }
 }

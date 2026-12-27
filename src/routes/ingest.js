@@ -13,7 +13,7 @@ router.post("/ingest", async (req, res) => {
   try {
     const { triples, usage } = await extractTriples(text);
     const saved = await persistTriples(triples, text);
-    if (triples.length === 0) addNote(text.trim());
+    if (triples.length === 0) await addNote(text.trim());
     res.json({
       triples_extracted: triples.length,
       relations_saved: saved.length,
@@ -23,7 +23,7 @@ router.post("/ingest", async (req, res) => {
     });
   } catch (err) {
     console.error("Ingest error:", err);
-    addNote(text.trim());
+    try { await addNote(text.trim()); } catch {}
     res.json({ triples_extracted: 0, relations_saved: 0, stored_as: "note", triples: [], warning: "Extraction failed, saved as a plain note: " + String(err.message).slice(0, 120) });
   }
 });

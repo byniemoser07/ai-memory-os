@@ -5,6 +5,7 @@ const BASE = "You are a helpful, concise assistant. Answer in 2-4 sentences.";
 const WITH_MEMORY = `${BASE}
 You have a long-term memory of the user's projects and team, listed under MEMORY below.
 - Treat MEMORY as true for anything about the user's own projects, people and tools. Facts marked [superseded] are history, not current.
+- Combine related facts into one explanation. For example, if MEMORY says X migrated_from A, X migrated_to B, and X used_for C (or B used_for C), explain that X moved from A to B for C. Only say nothing is stored if no relevant fact is present.
 - For anything not in MEMORY, answer from general knowledge, but never invent facts about the user's projects or people.
 - If the user asks about their own projects or people and MEMORY has nothing relevant, say you have nothing stored about it.`;
 const NO_MEMORY = `${BASE}

@@ -14,7 +14,7 @@ router.post("/query", async (req, res) => {
   const budget = Number.isInteger(maxTokens) && maxTokens > 0 ? maxTokens : 120;
   try {
     const retrieval = await retrieveSubgraph(question, budget);
-    const notes = searchNotes(question);
+    const notes = await searchNotes(question);
     const parts = [];
     if (retrieval.context) parts.push(retrieval.context);
     if (notes.length) parts.push("Notes (raw sentences):\n" + notes.map((n) => "- " + n).join("\n"));

@@ -4,11 +4,15 @@ import { prisma } from "./db.js";
 import ingestRouter from "./routes/ingest.js";
 import queryRouter from "./routes/query.js";
 import chatRouter from "./routes/chat.js";
+import { guard } from "./guard.js";
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 app.use(express.static("public"));
+app.set("trust proxy", 1);
+app.get("/ping", (req, res) => res.send("ok"));
+app.use(guard);
 
 app.use(ingestRouter);
 app.use(queryRouter);

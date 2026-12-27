@@ -39,3 +39,8 @@ model Relation {
 
   @@index([sourceId, relationType, validTo])
 }
+model Note {
+  id        String   @id @default(cuid())
+  text      String
+  createdAt DateTime @default(now())
+}

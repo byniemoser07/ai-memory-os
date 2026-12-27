@@ -16,7 +16,7 @@ router.post("/chat", async (req, res) => {
   }
   try {
     const r = await retrieveSubgraph(message, 150);
-    const notes = searchNotes(message);
+    const notes = await searchNotes(message);
     const memory = [r.context, notes.length ? "Notes:\n" + notes.map((n) => "- " + n).join("\n") : ""].filter(Boolean).join("\n\n");
     const [mem, plain] = await Promise.all([
       chatReply(message, clean(history_memory), memory),
