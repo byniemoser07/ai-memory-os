@@ -1,11 +1,12 @@
 import { prisma } from "./db.js";
+import { entityKey } from "./store.js";
 
 async function findMentionedEntities(question) {
   const allEntities = await prisma.entity.findMany();
   const lowerQuestion = question.toLowerCase();
 
   return allEntities.filter((e) =>
-    lowerQuestion.includes(e.name.toLowerCase())
+    lowerQuestion.includes(entityKey(e.name, e.type))
   );
 }
 

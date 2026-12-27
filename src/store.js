@@ -4,6 +4,11 @@ function normalize(name) {
   return name.trim().toLowerCase();
 }
 
+export function entityKey(name, type) {
+  const n = name.trim().toLowerCase().replace(/\s+/g, " ");
+  return type === "Project" ? n.replace(/^(the )?project | project$/g, "") : n;
+}
+
 async function findOrCreateEntity(name, type = "Unknown") {
   const normalized = normalize(name);
 
@@ -12,6 +17,10 @@ async function findOrCreateEntity(name, type = "Unknown") {
   });
 
   if (existing) return existing;
+
+  const sameType = await prisma.entity.findMany({ where: { type } });
+  const alias = sameType.find((e) => entityKey(e.name, type) === entityKey(name, type));
+  if (alias) return alias;
 
   return prisma.entity.create({
     data: { name, type },
